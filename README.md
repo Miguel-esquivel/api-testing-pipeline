@@ -1,0 +1,67 @@
+# 🧪 API Testing Portfolio
+
+![API Tests](https://github.com/TU_USUARIO/TU_REPO/actions/workflows/api-tests.yml/badge.svg)
+
+Suite de automatización de pruebas de API con **Playwright (JavaScript)** y un **pipeline CI/CD en GitHub Actions**, ejecutada contra la API pública [Restful-Booker](https://restful-booker.herokuapp.com).
+
+📊 **Reporte en vivo:** `https://TU_USUARIO.github.io/TU_REPO/`
+
+## ¿Qué demuestra este proyecto?
+
+- Diseño de pruebas de API: happy path, casos negativos, seguridad básica y **contract testing** (JSON Schema).
+- Arquitectura mantenible: cliente de API, fixtures, generador de datos y limpieza automática.
+- **Pipeline por etapas:** smoke (bloqueante) → regresión + contrato → publicación del reporte.
+- Mirada de QA: [plan de pruebas](docs/test-plan.md), matriz de casos y [hallazgos](docs/bugs-found.md).
+
+## Stack
+
+Playwright Test · Node.js 20 · Ajv (JSON Schema) · GitHub Actions · GitHub Pages
+
+## Estructura
+
+```
+├── .github/workflows/api-tests.yml   # Pipeline CI
+├── tests/
+│   ├── smoke/         # ¿La API está viva?
+│   ├── regression/    # CRUD, auth y casos negativos
+│   └── contract/      # Validación de esquemas
+├── utils/             # apiClient, dataFactory, fixtures
+├── schemas/           # JSON Schemas
+└── docs/              # Plan de pruebas y bugs
+```
+
+## Cómo ejecutarlo
+
+```bash
+npm install
+npm test                  # todo
+npm run test:smoke        # solo smoke
+npm run test:regression   # solo regresión
+npm run test:contract     # solo contrato
+npm run report            # abrir reporte HTML
+```
+
+Variables opcionales: `BASE_URL`, `API_USER`, `API_PASSWORD`.
+
+## Pipeline
+
+```
+push / PR / cron diario
+        │
+        ▼
+   [ Smoke ] ──falla──▶ se detiene
+        │ pasa
+        ▼
+[ Regresión + Contrato ] ──▶ reporte HTML (artefacto)
+        │
+        ▼
+  Publicación en GitHub Pages
+```
+
+## Capturas
+
+_Agrega aquí una captura del pipeline en verde y del reporte HTML._
+
+## Autor
+
+**Tu Nombre** · QA Engineer · [LinkedIn](https://linkedin.com/in/tu-perfil)

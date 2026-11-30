@@ -1,0 +1,19 @@
+{
+  "name": "api-testing-portfolio",
+  "version": "1.0.0",
+  "description": "Automatización de pruebas de API con Playwright y pipeline CI/CD en GitHub Actions",
+  "scripts": {
+    "test": "playwright test",
+    "test:smoke": "playwright test --project=smoke",
+    "test:regression": "playwright test --project=regression",
+    "test:contract": "playwright test --project=contract",
+    "report": "playwright show-report"
+  },
+  "keywords": ["qa", "api-testing", "playwright", "ci-cd"],
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "^1.48.0",
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1"
+  }
+}

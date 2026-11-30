@@ -64,4 +64,4 @@ _Agrega aquí una captura del pipeline en verde y del reporte HTML._
 
 ## Autor
 
-**Tu Nombre** · QA Engineer · [LinkedIn](https://linkedin.com/in/tu-perfil)
+**Miguel Esquivel** · QA Engineer · [LinkedIn](https://www.linkedin.com/in/miguel-esquivel-bb30aa246/)

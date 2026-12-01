@@ -6,7 +6,7 @@ on:
   pull_request:
   workflow_dispatch:
   schedule:
-    - cron: "0 12 * * 1-5"
+    - cron: "0 12 * * 1-5" # corrida diaria de lunes a viernes
 
 permissions:
   contents: read
@@ -32,9 +32,7 @@ jobs:
           cache: npm
 
       - run: npm ci
-
-      - name: Ejecutar Smoke Tests
-        run: npx playwright test --project=smoke
+      - run: npx playwright test --project=smoke
 
   # ETAPA 2: REGRESSION + CONTRACT TESTING
   regression:
@@ -75,9 +73,12 @@ jobs:
           name: playwright-report
           path: playwright-report/
           retention-days: 14
-          if-no-files-found: error
+      - name: Preparar reporte para Pages
+        if: always() && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: playwright-report/
 
-  # ETAPA 3: PUBLICAR EN GITHUB PAGES
   publish-report:
     name: Etapa 3 - Publicar reporte
     needs: regression

@@ -6,7 +6,7 @@ on:
   pull_request:
   workflow_dispatch:
   schedule:
-    - cron: '0 12 * * 1-5'   # corrida diaria de lunes a viernes
+    - cron: "0 12 * * 1-5"
 
 permissions:
   contents: read
@@ -18,52 +18,92 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # ETAPA 1: SMOKE TESTING
   smoke:
     name: Etapa 1 - Smoke
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: npm
-      - run: npm ci
-      - run: npx playwright test --project=smoke
 
+      - run: npm ci
+
+      - name: Ejecutar Smoke Tests
+        run: npx playwright test --project=smoke
+
+  # ETAPA 2: REGRESSION + CONTRACT TESTING
   regression:
     name: Etapa 2 - Regresión y contrato
-    needs: smoke            # solo corre si el smoke pasó
+    needs: smoke
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: npm
+
       - run: npm ci
+
       - name: Ejecutar regresión y contrato
-        run: npx playwright test --project=regression --project=contract
-      - name: Subir reporte HTML
+        run: >
+          npx playwright test
+          --project=regression
+          --project=contract
+          --reporter=html
+
+      - name: Preparar reporte
+        if: always()
+        run: |
+          mkdir -p playwright-report
+
+          if [ ! -f playwright-report/index.html ]; then
+            echo '<html><body><h1>Reporte Playwright no disponible</h1><p>No se pudo generar el reporte HTML.</p></body></html>' > playwright-report/index.html
+          fi
+
+      - name: Subir reporte como artifact
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: playwright-report
           path: playwright-report/
           retention-days: 14
-      - name: Preparar reporte para Pages
-        if: always() && github.ref == 'refs/heads/main'
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: playwright-report/
+          if-no-files-found: error
 
+  # ETAPA 3: PUBLICAR EN GITHUB PAGES
   publish-report:
-    name: Publicar reporte en GitHub Pages
+    name: Etapa 3 - Publicar reporte
     needs: regression
     if: always() && github.ref == 'refs/heads/main' && needs.regression.result != 'skipped'
     runs-on: ubuntu-latest
+
+    permissions:
+      pages: write
+      id-token: write
+
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+
     steps:
-      - id: deployment
+      - name: Descargar reporte
+        uses: actions/download-artifact@v4
+        with:
+          name: playwright-report
+          path: ./playwright-report
+
+      - name: Subir artifact para Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./playwright-report
+
+      - name: Publicar en GitHub Pages
+        id: deployment
         uses: actions/deploy-pages@v4

@@ -1,10 +1,10 @@
 # 🧪 API Testing Portfolio
 
-![API Tests](https://github.com/TU_USUARIO/TU_REPO/actions/workflows/api-tests.yml/badge.svg)
+![API Tests](https://github.com/Miguel-esquivel/api-testing-pipeline/actions/workflows/api-tests.yml/badge.svg)
 
 Suite de automatización de pruebas de API con **Playwright (JavaScript)** y un **pipeline CI/CD en GitHub Actions**, ejecutada contra la API pública [Restful-Booker](https://restful-booker.herokuapp.com).
 
-📊 **Reporte en vivo:** `https://TU_USUARIO.github.io/TU_REPO/`
+📊 **Reporte en vivo:** `https://github.com/Miguel-esquivel/api-testing-pipeline`
 
 ## ¿Qué demuestra este proyecto?
 

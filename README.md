@@ -33,7 +33,8 @@ Playwright Test · Node.js 20 · Ajv (JSON Schema) · GitHub Actions · GitHub P
 ## Cómo ejecutarlo
 
 ```bash
-npm install
+tambien se puede utilizar el comando npm.cmd
+npm install or npm.cmd install
 npm test                  # todo
 npm run test:smoke        # solo smoke
 npm run test:regression   # solo regresión
@@ -60,7 +61,7 @@ push / PR / cron diario
 
 ## Capturas
 
-_Agrega aquí una captura del pipeline en verde y del reporte HTML._
+![Captura del pipeline en verde](img/captura%20del%20pipeline.PNG)
 
 ## Autor
 
